@@ -7,8 +7,9 @@ A short knife duel in a desert canyon. It runs in the browser on its own small W
 
 ## Play
 
-1. Download [`game/index.html`](game/index.html).
-2. Open it with a double-click. It needs no install and no internet connection.
+**[Play in the browser](https://brightwav3.github.io/duel-in-the-sand/)** (about 8 MB to load)
+
+To play offline, download [`game/index.html`](game/index.html) and open it with a double-click.
 
 You need a keyboard and a current version of Chrome, Edge or Firefox. So far it has only been tested in Edge.
 
