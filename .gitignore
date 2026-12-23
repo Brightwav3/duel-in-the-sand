@@ -1,0 +1,12 @@
+# video frames and early drafts, not part of the game
+/reference/
+/character/
+/.claude/
+# made by the build
+/kit/out/
+/kit/cmp.sh
+*.log
+*.blend1
+__pycache__/
+/game/Duel in the Sand.html
+/game/nahled.png

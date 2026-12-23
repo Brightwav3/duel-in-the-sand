@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duel in the Sand</title>
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#1a0f0a;overflow:hidden;color:#ecd9b8;font:16px/1.45 "Trebuchet MS","Segoe UI",sans-serif;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.lay{position:fixed;inset:0;display:flex;opacity:0;pointer-events:none;transition:opacity .45s}.lay.on{opacity:1;pointer-events:auto}
+#menu{flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(20px,6vw,80px);background:linear-gradient(75deg,rgba(26,12,6,.78),rgba(26,12,6,.18) 55%,transparent)}
+h1{font:700 clamp(40px,8vw,104px)/.95 "Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.01em;color:#f4e3c1}
+#menu p{max-width:44ch;margin:1.5em 0 1.4em;color:#dcc39b}
+button{font:700 18px/1 "Trebuchet MS","Segoe UI",sans-serif;color:#2a1209;background:#e2b36c;border:0;border-radius:3px;padding:15px 30px;cursor:pointer}button:hover{background:#f3cb8a}button:focus-visible{outline:3px solid #f8e9cd;outline-offset:3px}
+dl{display:grid;grid-template-columns:auto auto auto auto;gap:5px 14px;margin-top:28px;font-size:15px}dt{color:#f0c886;font-weight:700}dd{margin-right:18px;color:#d9c3a0}
+@media(max-width:640px){dl{grid-template-columns:auto auto}}
+#hud{position:fixed;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}#hud.on{opacity:1}
+#hc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#msg{position:absolute;left:0;right:0;top:15%;padding:1.1vh 0 1.3vh;text-align:center;opacity:0;transition:opacity .3s;text-shadow:0 0 10px rgba(30,10,4,.9),0 1px 3px rgba(30,10,4,.9)}#msg.on{opacity:1;transition-duration:.12s}#msg b{display:block;font:400 clamp(24px,3.6vw,44px)/1.15 "Palatino Linotype",Palatino,Georgia,serif;color:#f7e6c4}#msg span{font-size:clamp(15px,1.5vw,19px);color:#e5cfa6}
+#msg.big{background:linear-gradient(90deg,transparent,rgba(20,8,4,.74) 28%,rgba(20,8,4,.74) 72%,transparent)}#msg.big b{font-size:clamp(30px,5vw,64px)}
+#pause,#end{flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(22,9,5,.5);text-align:center}#end h2,#pause h2{font:700 clamp(38px,7vw,84px)/1 "Palatino Linotype",Georgia,serif;color:#f7e6c4}
+#sub{position:fixed;left:50%;bottom:clamp(88px,14.5vh,190px);transform:translateX(-50%);width:max-content;max-width:86vw;padding:10px 60px;background:radial-gradient(closest-side,rgba(22,9,5,.66),rgba(22,9,5,.5) 55%,transparent);text-shadow:0 1px 3px #1a0a05,0 0 8px #1a0a05;font-size:clamp(17px,1.9vw,24px);line-height:1.35;text-align:center;opacity:0;transition:opacity .18s;pointer-events:none}#sub.on{opacity:1}#sub b{color:#f0c886;margin-right:.45em}
+#end{background:linear-gradient(transparent 14%,rgba(14,5,3,.86) 36%,rgba(14,5,3,.86) 64%,transparent 86%)}#end h2{font-weight:400;font-size:clamp(46px,9.5vw,128px);color:#b3261a;text-shadow:0 0 26px rgba(120,16,8,.55)}#fell{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);padding:3.4vh 0 4vh;text-align:center;opacity:0;pointer-events:none;transition:opacity 1.3s;background:linear-gradient(transparent,rgba(14,6,3,.84) 26%,rgba(14,6,3,.84) 74%,transparent)}#fell.on{opacity:1;transition-duration:.7s}#fell b{display:block;font:400 clamp(38px,8.2vw,112px)/1.1 "Palatino Linotype",Palatino,Georgia,serif;color:#e8c273;text-shadow:0 0 28px rgba(200,130,45,.55)}#fell.on b{animation:near 5.5s ease-out both}#end.on h2{animation:near 5s ease-out both}@keyframes near{from{transform:scale(.93)}}@media(prefers-reduced-motion:reduce){#end.on h2,#fell.on b{animation:none}}
+body::before,body::after{content:'';position:fixed;left:0;right:0;height:0;background:#0a0503;z-index:1;pointer-events:none;transition:height .5s}body::before{top:0}body::after{bottom:0}body.cine::before,body.cine::after{height:9.5vh}#sub{z-index:2}#skip{position:fixed;right:28px;bottom:calc(4.75vh - .7em);z-index:2;font-size:15px;line-height:1.4;color:#cbb28a;opacity:0;pointer-events:none;transition:opacity .4s}body.cine #skip{opacity:1}
+#load,#nogl{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#1a0f0a;text-align:center}#nogl{display:none}
+</style></head><body>
+<canvas id="c"></canvas><canvas id="hc" aria-hidden="true"></canvas>
+<div id="hud"><div id="msg"></div></div>
+<div id="menu" class="lay"><h1>Duel in<br>the Sand</h1><p>A courtyard in a red canyon, two bone knives. Parry his strike at the right moment and cut back.</p><button id="go">Start the duel</button>
+<dl><dt>W A S D</dt><dd>move</dd><dt>Left button / J</dt><dd>quick cut (3 in a row)</dd><dt>Space</dt><dd>roll</dd><dt>Middle button / K</dt><dd>heavy cut</dd><dt>Shift</dt><dd>run</dd><dt>Right button / L</dt><dd>block, or parry just before the hit</dd><dt>Esc</dt><dd>pause</dd><dt>Red sparks</dt><dd>cannot be blocked, dodge</dd></dl></div>
+<div id="fell"><b>ENEMY FALLEN</b></div>
+<div id="pause" class="lay"><h2>Paused</h2><button id="res">Continue</button></div>
+<div id="end" class="lay"><h2 id="et"></h2><p id="es"></p><button id="again">Try again (Enter)</button></div>
+<div id="sub" aria-live="polite"><b>Enemy:</b><span></span></div>
+<div id="skip">Enter to skip</div>
+<div id="load">Loading…</div><div id="nogl">This browser does not support WebGL2. Open the game in a current version of Chrome, Edge or Firefox.</div>
+<script type="application/json" id="dj">/*JSON*/</script><script type="text/plain" id="db">/*BIN*/</script>
+<script>/*JS*/</script></body></html>

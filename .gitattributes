@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.glb binary
+*.blend binary
+*.npz binary
+*.bin binary
+*.bvh -text
+*.html -diff
